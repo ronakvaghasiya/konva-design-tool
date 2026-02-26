@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Sign Sample – Fabric.js</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fontfaceobserver/2.3.0/fontfaceobserver.standalone.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #1a1a1a; color: #eee; min-height: 100vh; }
+    .app { display: flex; flex-direction: column; height: 100vh; padding: 8px; gap: 8px; }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px; background: #252525; border-radius: 8px; }
+    .toolbar button { padding: 8px 14px; cursor: pointer; border: 1px solid #444; background: #333; color: #eee; border-radius: 6px; }
+    .toolbar button:hover { background: #444; }
+    .toolbar button.primary { background: #0d6efd; border-color: #0d6efd; }
+    .toolbar button.primary:hover { background: #0b5ed7; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs button { padding: 6px 12px; border: 1px solid #444; background: #333; color: #aaa; border-radius: 4px; cursor: pointer; }
+    .tabs button.active { background: #444; color: #fff; }
+    .panel { padding: 10px; background: #252525; border-radius: 8px; max-height: 200px; overflow-y: auto; }
+    .panel.fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+    .panel.fonts button { padding: 6px 10px; text-align: left; font-size: 12px; cursor: pointer; border: 1px solid #444; background: #333; color: #eee; border-radius: 4px; }
+    .panel.fonts button:hover { background: #444; }
+    .panel.sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .panel.sizes button { padding: 8px 14px; cursor: pointer; border: 1px solid #444; background: #333; color: #eee; border-radius: 4px; }
+    .panel.sizes button:hover { background: #444; }
+    .panel.sizes button.active { background: #0d6efd; border-color: #0d6efd; }
+    .panel.colors { display: flex; flex-wrap: wrap; gap: 6px; }
+    .panel.colors button { width: 32px; height: 32px; border: 2px solid #555; border-radius: 6px; cursor: pointer; padding: 0; }
+    .panel.colors button:hover { border-color: #fff; }
+    .canvas-wrap { display: flex; flex: 1; min-height: 0; align-items: flex-start; gap: 0; overflow: auto; }
+    .ruler-t { height: 28px; min-width: 100%; position: relative; background: #252525; border-radius: 8px 8px 0 0; }
+    .ruler-t svg { display: block; width: 100%; height: 100%; }
+    .ruler-r { width: 28px; min-height: 100%; flex-shrink: 0; background: #252525; border-radius: 0 8px 8px 0; }
+    .ruler-r svg { display: block; width: 100%; height: 100%; }
+    .canvas-cell { position: relative; flex: 0 0 auto; }
+    .canvas-cell canvas { display: block; border-radius: 0; background: #000; }
+    .canvas-cell canvas.drawing { cursor: crosshair; }
+    .status { font-size: 12px; color: #888; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="toolbar">
+      <button type="button" class="primary" id="btn-add-line">Add New Line</button>
+      <span class="status" id="status">Loading…</span>
+      <div class="tabs">
+        <button type="button" data-tab="fonts" class="active">Fonts</button>
+        <button type="button" data-tab="sizes">Sizes</button>
+        <button type="button" data-tab="colors">Colors</button>
+      </div>
+    </div>
+    <div id="panel-fonts" class="panel fonts"></div>
+    <div id="panel-sizes" class="panel sizes"></div>
+    <div id="panel-colors" class="panel colors"></div>
+    <div class="canvas-wrap">
+      <div class="canvas-cell" id="canvas-cell">
+        <div class="ruler-t" id="ruler-top"><svg id="ruler-top-svg"></svg></div>
+        <canvas id="c"></canvas>
+      </div>
+      <div class="ruler-r" id="ruler-right"><svg id="ruler-right-svg"></svg></div>
+    </div>
+  </div>
+  <script src="neon-sample.js"></script>
+</body>
+</html>
